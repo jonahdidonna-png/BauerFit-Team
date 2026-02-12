@@ -1,30 +1,7 @@
-<!doctype html>
-<html lang="it">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bollettino — Bauer Fitness</title>
-  <meta name="description" content="Bollettino eventi speciali della palestra (demo)." />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <header>
-  <div class="container nav">
-    <a class="brand" href="index.html" aria-label="Home Bauer Fitness">
-      <span class="logo" aria-hidden="true">BF</span>
-      <span class="title">
-        <strong>Bauer Fitness</strong>
-        <span>Palestra · corsi · eventi speciali</span>
-      </span>
-    </a>
-    <nav class="navlinks" aria-label="Menu">
-      <a class="" href="index.html">Home</a><a class="" href="corsi.html">Corsi</a><a class="active" href="bollettino.html">Bollettino</a><a class="" href="chi-siamo.html">Chi siamo</a><a class="" href="contatti.html">Contatti</a>
-    </nav>
-  </div>
-</header> 
+<?php get_header(); ?>
 
-  <main class="container">
+
+<main class="container">
     <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Bollettino</span></div>
     <h2 class="section-title">Bollettino eventi speciali</h2>
     <p class="muted" style="margin-top:0">Eventi extra (demo): perfetti per archive/single in WP.</p>
@@ -71,16 +48,4 @@
     </div>
   </main>
 
-  <footer>
-  <div class="container">
-    <div class="small">
-      <strong>Bauer Fitness</strong> (demo) · Via Energia 12, 00100 Roma · Tel. +39 06 1111 2222 ·
-      <a href="mailto:info@bauerfitness.it">info@bauerfitness.it</a>
-    </div>
-    <div class="small" style="margin-top:8px">
-      © 2026 Bauer Fitness. Sito demo per esercitazione (HTML statico).
-    </div>
-  </div>
-</footer>
-</body>
-</html>
+<?php get_footer(); ?>
