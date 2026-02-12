@@ -9,7 +9,7 @@
       </article>
     <?php endwhile; ?>
   <?php else : ?>
-    <p>Nessun contenuto disponibile.</p>
+    <p>Ancora nessun contenuto</p>
   <?php endif; ?>
 </main>
 
