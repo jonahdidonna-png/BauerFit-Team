@@ -1,51 +1,55 @@
 <?php get_header(); ?>
 
-
 <main class="container">
-    <div class="breadcrumb"><a href="index.html">Home</a> <span>›</span> <span>Bollettino</span></div>
-    <h2 class="section-title">Bollettino eventi speciali</h2>
-    <p class="muted" style="margin-top:0">Eventi extra (demo): perfetti per archive/single in WP.</p>
-    <div class="grid" aria-label="Elenco eventi">
-      <a class="card" href="evento-open-day.html" aria-label="Apri evento: Open Day — Prova corsi gratuita">
-  <div class="pad">
-    <div class="badge">📣 Evento · 📅 24/01/2026</div>
-    <h3 style="margin-top:12px">Open Day — Prova corsi gratuita</h3>
-    <p class="muted">Lezioni demo, tour della palestra e consulenze rapide con trainer.</p>
-    <div class="meta-line">
-      <span class="pill">📅 Sabato 24 gennaio 2026</span>
-      <span class="pill">📍 In palestra</span>
-    </div>
-    <hr class="sep" />
-    <span class="btn">Dettagli evento →</span>
+  <div class="breadcrumb">
+    <a href="<?php echo home_url(); ?>">Home</a>
+    <span>›</span>
+    <span>Bollettino</span>
   </div>
-</a>
-<a class="card" href="evento-challenge.html" aria-label="Apri evento: Challenge Day — Test & premi (demo)">
-  <div class="pad">
-    <div class="badge">📣 Special · 📅 07/02/2026</div>
-    <h3 style="margin-top:12px">Challenge Day — Test & premi (demo)</h3>
-    <p class="muted">Test di performance, mini-gare a squadre e premi simbolici.</p>
-    <div class="meta-line">
-      <span class="pill">📅 Sabato 7 febbraio 2026</span>
-      <span class="pill">📍 In palestra</span>
-    </div>
-    <hr class="sep" />
-    <span class="btn">Dettagli evento →</span>
+
+  <h2 class="section-title">Bollettino eventi speciali</h2>
+  <p class="muted" style="margin-top:0">Date da segnare: challenge, open day, seminari.</p>
+
+  <div class="grid" aria-label="Elenco eventi">
+    <?php
+    $eventi = new WP_Query( array(
+      'post_type'      => 'evento',
+      'posts_per_page' => -1,
+      'orderby'        => 'meta_value',
+      'meta_key'       => 'evento_data',
+      'order'          => 'ASC',
+    ) );
+
+    if ( $eventi->have_posts() ) :
+      while ( $eventi->have_posts() ) : $eventi->the_post();
+        $tipo  = get_post_meta( get_the_ID(), 'evento_tipo', true );
+        $data  = get_post_meta( get_the_ID(), 'evento_data', true );
+        $luogo = get_post_meta( get_the_ID(), 'evento_luogo', true );
+    ?>
+    <a class="card" href="<?php the_permalink(); ?>" aria-label="Apri evento: <?php the_title(); ?>">
+      <div class="pad">
+        <div class="badge">
+          📣 <?php echo $tipo ? esc_html( $tipo ) : 'Evento'; ?>
+          <?php if ( $data ) : ?> · 📅 <?php echo esc_html( $data ); ?><?php endif; ?>
+        </div>
+        <h3 style="margin-top:12px"><?php the_title(); ?></h3>
+        <p class="muted"><?php the_excerpt(); ?></p>
+        <div class="meta-line">
+          <?php if ( $data )  : ?><span class="pill">📅 <?php echo esc_html( $data );  ?></span><?php endif; ?>
+          <?php if ( $luogo ) : ?><span class="pill">📍 <?php echo esc_html( $luogo ); ?></span><?php endif; ?>
+        </div>
+        <hr class="sep" />
+        <span class="btn">Dettagli evento →</span>
+      </div>
+    </a>
+    <?php
+      endwhile;
+      wp_reset_postdata();
+    else :
+    ?>
+    <p class="muted">Nessun evento trovato.</p>
+    <?php endif; ?>
   </div>
-</a>
-<a class="card" href="evento-seminario.html" aria-label="Apri evento: Seminario — Nutrizione & recupero">
-  <div class="pad">
-    <div class="badge">📣 Talk · 📅 14/02/2026</div>
-    <h3 style="margin-top:12px">Seminario — Nutrizione & recupero</h3>
-    <p class="muted">Incontro con nutrizionista e fisioterapista: strategie pratiche.</p>
-    <div class="meta-line">
-      <span class="pill">📅 Sabato 14 febbraio 2026</span>
-      <span class="pill">📍 In palestra</span>
-    </div>
-    <hr class="sep" /> 
-    <span class="btn">Dettagli evento →</span>
-  </div>
-</a>
-    </div>
-  </main>
+</main>
 
 <?php get_footer(); ?>
