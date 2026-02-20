@@ -5,7 +5,7 @@
       <a href="mailto:info@bauerfitness.it">info@bauerfitness.it</a>
     </div>
     <div class="small" style="margin-top:8px">
-      © <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. Sito demo per esercitazione (WordPress).
+      © <?php echo date('Y'); ?> <?php bloginfo('name'); ?>. Sito per esercitazione .
     </div>
   </div>
 </footer>
